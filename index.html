@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-<script>try{history.scrollRestoration="manual"}catch(e){}if(!location.hash){addEventListener("pageshow",()=>scrollTo(0,0));addEventListener("load",()=>scrollTo(0,0))}</script>
+<script>try{history.scrollRestoration="manual"}catch(e){}if(!location.hash){scrollTo(0,0);addEventListener("pageshow",e=>{if(e.persisted)scrollTo(0,0)})}</script>
 </head>
 <body>
 
