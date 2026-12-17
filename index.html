@@ -253,7 +253,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .dots .a i:after{transform-origin:left;animation:grow var(--dur) linear forwards}
 .lc.hold .dots .a i:after,.lc:not(.go) .dots .a i:after{animation-play-state:paused}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:760px){.lc{grid-template-columns:1fr;gap:4px}.iso{height:330px}.sl{--S:150px;--T:22px}.sl .tp{font-size:16px}.stg{top:64%}.chips{--k:.55}.lt{min-height:250px;justify-content:flex-start}.ltx b{font-size:30px}.ltx p{font-size:16.5px}}
+@media(max-width:760px){.lc{grid-template-columns:1fr;gap:4px}.iso{height:330px}.sl{--S:150px;--T:22px}.sl .tp{font-size:16px}.stg{top:64%}.chips{--k:.55}.lt{min-height:0;justify-content:flex-start}.ltx{min-height:206px}.ltx b{font-size:30px}.ltx p{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.sl{opacity:1}}
 .ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,64px);text-align:left}
 .ph3 div{border-top:3px solid var(--acc);padding-top:18px}
@@ -536,7 +536,7 @@ const DUR=[3800,3800,3800,3800,3800,7000];
 function lgo(k){lk=k;const fin=k===5;
  sls.forEach((b,i)=>{b.classList.toggle('b',i<=k);b.classList.toggle('on',i===k)});lc.classList.toggle('all',fin);
  const x=$('ltx');x.style.animation='none';void x.offsetWidth;x.style.animation='';
- x.innerHTML=fin?'<small>All 5 layers working together</small><b>Now it compounds.</b><p>Every post, ad, email and guest experience stacks on everything underneath it.</p><p class="sw3">Weekends, weekdays, repeat guests, reviews, groups. All of it, growing at once.</p>'
+ x.innerHTML=fin?'<small>All 5 layers working together</small><b>Now it compounds.</b><p>Every post, ad, email and guest experience stacks on everything underneath it.</p><p class="sw3">Weekends, weekdays, repeat guests, reviews. All growing at once.</p>'
   :'<small>Layer '+(k+1)+' of 5'+(k===0?' · The foundation':'')+'</small><b>'+LY[k][0]+'.</b><p>'+LY[k][1]+'</p><p class="sw3">'+LY[k][2]+'</p>';
  clearTimeout(lt);lt=setTimeout(()=>lgo((lk+1)%6),DUR[k])}
 const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&lk<0)lgo(0)}),{threshold:.3});lio.observe(lc);
