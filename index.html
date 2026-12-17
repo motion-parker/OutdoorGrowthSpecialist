@@ -8,13 +8,13 @@
 <meta name="description" content="Growth strategy built only for campgrounds and outfitters. We break down every part of your online presence and rebuild the positioning, brand and strategy every season compounds on.">
 <meta property="og:title" content="The place down the river isn&#39;t better. It&#39;s just louder.">
 <meta property="og:description" content="Here&#39;s how campgrounds and outfitters take their guests back. From Parker, Outdoor Growth Strategist.">
-<meta property="og:image" content="https://motion-parker.github.io/OutdoorGrowthSpecialist/og.jpg?v=3">
+<meta property="og:image" content="https://motion-parker.github.io/OutdoorGrowthSpecialist/og.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://motion-parker.github.io/OutdoorGrowthSpecialist/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The place down the river isn&#39;t better. It&#39;s just louder.">
-<meta name="twitter:image" content="https://motion-parker.github.io/OutdoorGrowthSpecialist/og.jpg?v=3">
+<meta name="twitter:image" content="https://motion-parker.github.io/OutdoorGrowthSpecialist/og.jpg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -266,7 +266,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
   <p class="sub rv">This isn't more posting, and it isn't a template. We go through every place a guest finds, judges and books you, then rebuild it as one system, so everything you do from here builds on everything you did before.</p>
   <div class="lc rv" id="lc">
     <div class="iso" aria-hidden="true"><div class="shd"></div><div class="sway"><div class="stg" id="stg"></div></div><div class="chips" id="chips"></div></div>
-    <div class="lt"><div class="ltx" id="ltx" aria-live="polite"></div><div class="dots" id="dots"></div></div>
+    <div class="lt"><div class="ltx" id="ltx" aria-live="polite"></div></div>
   </div>
   <div class="ph3 rv">
     <div><b>Break it down.</b><p>Google and Maps, AI search, your website and booking flow, listings, reviews, social, ads, email and the guest experience. Nothing gets skipped.</p></div>
@@ -531,19 +531,15 @@ const LY=[['Positioning','Who you\'re for, why you, and every guest type you\'re
 $('stg').innerHTML=LY.map((l,i)=>'<div class="sl'+(i===0?' f':'')+'" style="--z:calc('+i+' * (var(--T) + 10px));--n:'+i+'"><i class="fr"></i><i class="rt"></i><i class="tp">'+l[0]+'</i></div>').join('');
 const CH=[['Weekends booked early',-185],['Weekdays filling up',30],['Repeat guests',-80],['More reviews',60],['Groups booking',-160],['Off-season sales',-30]];
 $('chips').innerHTML=CH.map((c,i)=>'<span style="--x:'+c[1]+'px;animation-delay:'+(i*.7)+'s"><b>▲</b>'+c[0]+'</span>').join('');
-$('dots').innerHTML=[0,1,2,3,4,5].map(i=>'<button aria-label="'+(i<5?'Show layer '+(i+1):'Show it all compounding')+'" data-i="'+i+'"><i></i></button>').join('');
-const sls=[...document.querySelectorAll('.sl')],dts=[...document.querySelectorAll('#dots button')],lc=$('lc');let lk=-1;
-const DUR=[4200,4200,4200,4200,4200,7500];
+const sls=[...document.querySelectorAll('.sl')],lc=$('lc');let lk=-1,lt;
+const DUR=[3800,3800,3800,3800,3800,7000];
 function lgo(k){lk=k;const fin=k===5;
  sls.forEach((b,i)=>{b.classList.toggle('b',i<=k);b.classList.toggle('on',i===k)});lc.classList.toggle('all',fin);
- dts.forEach((d,i)=>{d.className=i<k?'d':''});
  const x=$('ltx');x.style.animation='none';void x.offsetWidth;x.style.animation='';
  x.innerHTML=fin?'<small>All 5 layers working together</small><b>Now it compounds.</b><p>Every post, ad, email and guest experience stacks on everything underneath it.</p><p class="sw3">Weekends, weekdays, repeat guests, reviews, groups. All of it, growing at once.</p>'
   :'<small>Layer '+(k+1)+' of 5'+(k===0?' · The foundation':'')+'</small><b>'+LY[k][0]+'.</b><p>'+LY[k][1]+'</p><p class="sw3">'+LY[k][2]+'</p>';
- const a=dts[k];a.style.setProperty('--dur',DUR[k]+'ms');a.className='a'}
-dts.forEach(d=>{d.addEventListener('click',()=>lgo(+d.dataset.i));d.querySelector('i').addEventListener('animationend',()=>{if(d.classList.contains('a'))lgo((lk+1)%6)})});
-if(matchMedia('(hover:hover)').matches){lc.addEventListener('mouseenter',()=>lc.classList.add('hold'));lc.addEventListener('mouseleave',()=>lc.classList.remove('hold'))}
-const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lc.classList.add('go');if(lk<0)lgo(0)}else lc.classList.remove('go')}),{threshold:.45});lio.observe(lc);
+ clearTimeout(lt);lt=setTimeout(()=>lgo((lk+1)%6),DUR[k])}
+const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&lk<0)lgo(0)}),{threshold:.3});lio.observe(lc);
 
 /* stats */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.disconnect();
