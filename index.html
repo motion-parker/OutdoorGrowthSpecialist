@@ -125,11 +125,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 
 <style>
 .now{padding:clamp(80px,11vw,140px) 0}
-.now{position:relative;overflow:hidden}
-.now:before,.now:after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
-.now:before{opacity:.75;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='180' fill='none' stroke='%23D6E1D6' stroke-width='2.2' stroke-linecap='round'><path d='M30 28 q15 -5 30 0 t30 0'/><path d='M210 52 q11 -5 22 0 t22 0'/><path d='M360 20 q18 -5 35 0 t35 0'/><path d='M120 98 q13 -5 26 0 t26 0'/><path d='M300 130 q16 -5 32 0 t32 0'/><path d='M450 88 q10 -5 20 0 t20 0'/><path d='M60 158 q12 -5 23 0 t23 0'/><path d='M400 165 q14 -5 28 0 t28 0'/></svg>");animation:wv1 70s linear infinite,bob 7s ease-in-out infinite alternate}
-.now:after{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='150' fill='none' stroke='%23E0E8DF' stroke-width='1.8' stroke-linecap='round'><path d='M90 40 q9 -5 18 0 t18 0'/><path d='M250 70 q8 -5 15 0 t15 0'/><path d='M390 30 q10 -5 20 0 t20 0'/><path d='M20 110 q8 -5 17 0 t17 0'/><path d='M180 128 q10 -5 21 0 t21 0'/><path d='M330 112 q7 -5 14 0 t14 0'/></svg>");animation:wv2 34s linear infinite,bob 5s ease-in-out -2s infinite alternate}
-.now>.in{position:relative;z-index:1}
+.now,.wtr{position:relative;overflow:hidden}
+.now:before,.now:after,.wtr:before,.wtr:after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
+.now:before,.wtr:before{opacity:.75;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='180' fill='none' stroke='%23D6E1D6' stroke-width='2.2' stroke-linecap='round'><path d='M30 28 q15 -5 30 0 t30 0'/><path d='M210 52 q11 -5 22 0 t22 0'/><path d='M360 20 q18 -5 35 0 t35 0'/><path d='M120 98 q13 -5 26 0 t26 0'/><path d='M300 130 q16 -5 32 0 t32 0'/><path d='M450 88 q10 -5 20 0 t20 0'/><path d='M60 158 q12 -5 23 0 t23 0'/><path d='M400 165 q14 -5 28 0 t28 0'/></svg>");animation:wv1 70s linear infinite,bob 7s ease-in-out infinite alternate}
+.now:after,.wtr:after{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='150' fill='none' stroke='%23E0E8DF' stroke-width='1.8' stroke-linecap='round'><path d='M90 40 q9 -5 18 0 t18 0'/><path d='M250 70 q8 -5 15 0 t15 0'/><path d='M390 30 q10 -5 20 0 t20 0'/><path d='M20 110 q8 -5 17 0 t17 0'/><path d='M180 128 q10 -5 21 0 t21 0'/><path d='M330 112 q7 -5 14 0 t14 0'/></svg>");animation:wv2 34s linear infinite,bob 5s ease-in-out -2s infinite alternate}
+.now>.in,.wtr>.in{position:relative;z-index:1}
 @keyframes wv1{from{background-position:0 0}to{background-position:520px 0}}
 @keyframes wv2{from{background-position:0 0}to{background-position:460px 0}}
 @keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
@@ -316,7 +316,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .svc em{margin-top:auto;padding-top:16px;font-style:normal;color:var(--acc);font-weight:500;font-size:15px}
 @media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}@media(max-width:520px){.svc{grid-template-columns:1fr}}
 </style>
-<section class="pad g c" id="included"><div class="in rv">
+<section class="pad g c wtr" id="included"><div class="in rv">
   <p class="kick">What's included</p>
   <h2>More than a meeting.<br>An architecture you build on.</h2>
   <p class="sub">A specialized engagement, not a template. Six parts, working together. Tap any one for the details.</p>
